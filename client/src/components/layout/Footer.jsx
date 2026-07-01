@@ -8,6 +8,7 @@ import { useSelector } from 'react-redux';
 import { motion } from 'framer-motion';
 import { FaFacebookF, FaInstagram, FaTwitter, FaLinkedinIn, FaYoutube, FaPinterestP, FaWhatsapp } from 'react-icons/fa';
 import { HiOutlineArrowUp } from 'react-icons/hi';
+import Logo from '../common/Logo';
 import api from '../../services/api';
 
 const socialIconMap = {
@@ -62,14 +63,19 @@ const Footer = () => {
           {/* Brand */}
           <div className="lg:col-span-1">
             {settings?.logo?.url ? (
-              <img src={settings.logo.url} alt={settings?.siteName} className="h-12 mb-6 brightness-0 invert" />
+              <img src={settings.logo.url} alt={settings?.siteName || 'Groundscape Design Studio'} className="h-12 mb-6 brightness-0 invert" />
             ) : (
-              <h3 className="font-heading text-2xl text-white mb-4">
-                {settings?.siteName || 'Groundscape Architects'}
-              </h3>
+              <div className="flex items-center gap-2.5 mb-6">
+                <Logo className="h-10 w-10 text-white" />
+                <h3 className="font-heading text-xl text-white font-bold tracking-tight">
+                  Groundscape Design Studio
+                </h3>
+              </div>
             )}
             <p className="text-sm text-gray-400 leading-relaxed mb-6">
-              {settings?.footerDescription || 'Creating innovative architectural solutions that blend aesthetics with functionality.'}
+              {settings?.footerDescription && !settings.footerDescription.includes('Groundscape Architects')
+                ? settings.footerDescription
+                : 'Groundscape Design Studio led by Arif Kamal, Founder & Principal Architect. Specialized in Architectural planning, Interior Design, Turnkey Projects, Structure Consultation, and Landscape Design.'}
             </p>
             {/* Social Icons */}
             <div className="flex gap-3">
@@ -117,38 +123,45 @@ const Footer = () => {
           <div>
             <h4 className="font-heading text-white text-sm tracking-[0.15em] uppercase mb-6">Contact</h4>
             <div className="space-y-4 text-sm text-gray-400">
-              {settings?.contactInfo?.address && (
-                <p className="leading-relaxed">
-                  {settings.contactInfo.address}
-                  {settings.contactInfo.city && `, ${settings.contactInfo.city}`}
-                  {settings.contactInfo.state && `, ${settings.contactInfo.state}`}
-                </p>
-              )}
-              {settings?.contactInfo?.email && (
-                <p>
-                  <a href={`mailto:${settings.contactInfo.email}`} className="hover:text-secondary-400 transition-colors">
-                    {settings.contactInfo.email}
-                  </a>
-                </p>
-              )}
-              {settings?.contactInfo?.phone && (
-                <p>
-                  <a href={`tel:${settings.contactInfo.phone}`} className="hover:text-secondary-400 transition-colors">
-                    {settings.contactInfo.phone}
-                  </a>
-                </p>
-              )}
-              {settings?.contactInfo?.whatsapp && (
-                <a
-                  href={`https://wa.me/${settings.contactInfo.whatsapp.replace(/\D/g, '')}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-green-400 hover:text-green-300 transition-colors"
+              <p className="leading-relaxed">
+                {settings?.contactInfo?.address && settings?.contactInfo?.address !== '123 Architecture Lane'
+                  ? `${settings.contactInfo.address}${settings.contactInfo.city ? `, ${settings.contactInfo.city}` : ''}`
+                  : 'Delhi | Lucknow | Gorakhpur'}
+              </p>
+              <p>
+                <a 
+                  href={`mailto:${settings?.contactInfo?.email && settings?.contactInfo?.email !== 'info@groundscapearchitects.com' ? settings.contactInfo.email : 'groundscapedesignstudio@gmail.com'}`} 
+                  className="hover:text-secondary-400 transition-colors"
                 >
-                  <FaWhatsapp className="w-4 h-4" />
-                  WhatsApp
+                  {settings?.contactInfo?.email && settings?.contactInfo?.email !== 'info@groundscapearchitects.com' ? settings.contactInfo.email : 'groundscapedesignstudio@gmail.com'}
                 </a>
-              )}
+              </p>
+              <div className="space-y-1">
+                <p>
+                  <a 
+                    href={`tel:${settings?.contactInfo?.phone && settings?.contactInfo?.phone !== '+91 9876543210' ? settings.contactInfo.phone : '+918172861786'}`} 
+                    className="hover:text-secondary-400 transition-colors"
+                  >
+                    {settings?.contactInfo?.phone && settings?.contactInfo?.phone !== '+91 9876543210' ? settings.contactInfo.phone : '+91 8172861786'}
+                  </a>
+                </p>
+                {(!settings?.contactInfo?.phone || settings.contactInfo.phone === '+91 9876543210') && (
+                  <p>
+                    <a href="tel:+916391786888" className="hover:text-secondary-400 transition-colors">
+                      +91 6391786888
+                    </a>
+                  </p>
+                )}
+              </div>
+              <a
+                href={`https://wa.me/${(settings?.contactInfo?.whatsapp && settings.contactInfo.whatsapp !== '+919876543210' ? settings.contactInfo.whatsapp : '+918172861786').replace(/\D/g, '')}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-green-400 hover:text-green-300 transition-colors mt-1"
+              >
+                <FaWhatsapp className="w-4 h-4" />
+                WhatsApp
+              </a>
             </div>
           </div>
 
@@ -182,7 +195,9 @@ const Footer = () => {
       <div className="border-t border-gray-800">
         <div className="container-custom py-6 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-xs text-gray-500">
-            {settings?.footerText || '© 2024 Groundscape Architects. All rights reserved.'}
+            {settings?.footerText && !settings.footerText.includes('Groundscape Architects')
+              ? settings.footerText
+              : `© ${new Date().getFullYear()} Groundscape Design Studio. All rights reserved.`}
           </p>
           <div className="flex items-center gap-6 text-xs text-gray-500">
             <Link to="/privacy-policy" className="hover:text-gray-300 transition-colors">Privacy Policy</Link>

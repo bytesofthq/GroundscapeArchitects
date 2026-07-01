@@ -99,11 +99,19 @@ const AdminLayout = () => {
       {/* User & Logout */}
       <div className="border-t border-gray-800 p-4">
         <div className="flex items-center gap-3 px-2 mb-3">
-          <div className="w-8 h-8 rounded-full bg-primary-500/30 flex items-center justify-center">
-            <span className="text-primary-300 text-xs font-bold">
-              {user?.name?.charAt(0)?.toUpperCase() || 'A'}
-            </span>
-          </div>
+          {user?.avatar?.url ? (
+            <img
+              src={user.avatar.url}
+              alt={user?.name || 'Admin'}
+              className="w-8 h-8 rounded-full object-cover border border-gray-700"
+            />
+          ) : (
+            <div className="w-8 h-8 rounded-full bg-primary-500/30 flex items-center justify-center flex-shrink-0">
+              <span className="text-primary-300 text-xs font-bold">
+                {user?.name?.charAt(0)?.toUpperCase() || 'A'}
+              </span>
+            </div>
+          )}
           {sidebarOpen && (
             <div className="min-w-0">
               <p className="text-white text-sm font-medium truncate">{user?.name}</p>

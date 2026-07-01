@@ -8,6 +8,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useSelector } from 'react-redux';
 import { HiOutlineMenuAlt4, HiX } from 'react-icons/hi';
 import ThemeToggle from '../common/ThemeToggle';
+import Logo from '../common/Logo';
 import api from '../../services/api';
 
 const Navbar = () => {
@@ -71,21 +72,24 @@ const Navbar = () => {
       >
         <div className="container-custom flex items-center justify-between">
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-3 group">
+          <Link to="/" className="flex items-center gap-2.5 group">
             {settings?.logo?.url ? (
               <img
                 src={settings.logo.url}
-                alt={settings?.siteName || 'Groundscape Architects'}
+                alt={settings?.siteName || 'Groundscape Design Studio'}
                 className="h-10 md:h-12 w-auto"
               />
             ) : (
-              <div className="flex items-center gap-2">
-                <span className={`font-heading text-xl md:text-2xl font-bold tracking-tight ${
+              <>
+                <Logo className={`h-8 w-8 md:h-9 md:w-9 transition-colors duration-300 ${
+                  isScrolled ? 'text-primary-500 dark:text-white' : 'text-white'
+                }`} />
+                <span className={`font-heading text-lg md:text-xl font-bold tracking-tight transition-colors duration-300 ${
                   isScrolled ? 'text-primary-500 dark:text-white' : 'text-white'
                 }`}>
-                  {settings?.siteName || 'Groundscape Architects'}
+                  {settings?.siteName && settings.siteName !== 'Groundscape Architects' ? settings.siteName : 'Groundscape Design Studio'}
                 </span>
-              </div>
+              </>
             )}
           </Link>
 

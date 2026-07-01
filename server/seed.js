@@ -49,59 +49,55 @@ const seedDB = async () => {
     }
 
     // 2. Create Default Settings
-    const existingSettings = await Settings.findOne();
-    if (!existingSettings) {
-      await Settings.create({
-        siteName: 'Groundscape Architects',
-        tagline: 'Crafting Spaces, Building Dreams',
-        primaryColor: '#2C3E2D',
-        secondaryColor: '#8B7E66',
-        accentColor: '#A69578',
-        defaultTheme: 'light',
-        contactInfo: {
-          email: 'info@groundscapearchitects.com',
-          phone: '+91 9876543210',
-          address: '123 Architecture Lane',
-          city: 'Mumbai',
-          state: 'Maharashtra',
-          country: 'India',
-          whatsapp: '+919876543210',
-        },
-        businessHours: [
-          { day: 'Monday', open: '09:00', close: '18:00' },
-          { day: 'Tuesday', open: '09:00', close: '18:00' },
-          { day: 'Wednesday', open: '09:00', close: '18:00' },
-          { day: 'Thursday', open: '09:00', close: '18:00' },
-          { day: 'Friday', open: '09:00', close: '18:00' },
-          { day: 'Saturday', open: '10:00', close: '14:00' },
-          { day: 'Sunday', open: '00:00', close: '00:00', isClosed: true },
-        ],
-        seo: {
-          defaultTitle: 'Groundscape Architects | Architecture & Design',
-          defaultDescription: 'Premier architecture firm specializing in innovative residential, commercial, and landscape design solutions. Crafting spaces that inspire.',
-          keywords: 'architecture, architects, design, construction, interior design, landscape, residential, commercial, Mumbai',
-        },
-        footerText: '© 2024 Groundscape Architects. All rights reserved.',
-        footerDescription: 'Creating innovative architectural solutions that blend aesthetics with functionality. Our designs reflect a commitment to sustainability and excellence.',
-      });
-      console.log('✅ Default settings created');
-    }
+    await Settings.deleteMany({});
+    await Settings.create({
+      siteName: 'Groundscape Design Studio',
+      tagline: 'Architectural Planning • Interior Design • Construction',
+      primaryColor: '#2C322E',
+      secondaryColor: '#8C9688',
+      accentColor: '#ECEFEA',
+      defaultTheme: 'dark',
+      contactInfo: {
+        email: 'groundscapedesignstudio@gmail.com',
+        phone: '+91 8172861786',
+        address: 'Delhi | Lucknow | Gorakhpur',
+        city: 'Delhi',
+        state: 'Delhi',
+        country: 'India',
+        whatsapp: '+918172861786',
+      },
+      businessHours: [
+        { day: 'Monday', open: '09:00', close: '18:00' },
+        { day: 'Tuesday', open: '09:00', close: '18:00' },
+        { day: 'Wednesday', open: '09:00', close: '18:00' },
+        { day: 'Thursday', open: '09:00', close: '18:00' },
+        { day: 'Friday', open: '09:00', close: '18:00' },
+        { day: 'Saturday', open: '10:00', close: '14:00' },
+        { day: 'Sunday', open: '00:00', close: '00:00', isClosed: true },
+      ],
+      seo: {
+        defaultTitle: 'Groundscape Design Studio | Arif Kamal | Principal Architect',
+        defaultDescription: 'Groundscape Design Studio led by Founder & Principal Architect Arif Kamal. Specialized in Architectural planning, Interior Design, Turnkey Projects, and Structure Consultation across Delhi, Lucknow, Gorakhpur.',
+        keywords: 'architecture, architects, Groundscape Design Studio, Arif Kamal, interior design, turnkey project, Gorakhpur, Lucknow, Delhi, healthcare architect',
+      },
+      footerText: '© 2026 Groundscape Design Studio. All rights reserved.',
+      footerDescription: 'Groundscape Design Studio led by Founder & Principal Architect Arif Kamal. Specialized in Architectural planning, Interior Design, Turnkey Projects, Structure Consultation, and Landscape Design.',
+    });
+    console.log('✅ Default settings created');
 
     // 3. Create Default Hero
-    const existingHero = await Hero.findOne({ page: 'home' });
-    if (!existingHero) {
-      await Hero.create({
-        page: 'home',
-        heading: 'Crafting Architectural Excellence',
-        subHeading: 'Where Vision Meets Structure — Creating Spaces That Inspire and Endure',
-        ctaButton: { text: 'View Our Projects', link: '/projects' },
-        secondaryButton: { text: 'Get In Touch', link: '/contact' },
-        overlayOpacity: 0.5,
-        textAlignment: 'center',
-        isActive: true,
-      });
-      console.log('✅ Default hero created');
-    }
+    await Hero.deleteMany({ page: 'home' });
+    await Hero.create({
+      page: 'home',
+      heading: 'Groundscape Design Studio',
+      subHeading: 'Where Vision Meets Structure',
+      ctaButton: { text: 'Explore Portfolio', link: '/projects' },
+      secondaryButton: { text: 'Start Consultation', link: '/contact' },
+      overlayOpacity: 0.6,
+      textAlignment: 'center',
+      isActive: true,
+    });
+    console.log('✅ Default hero created');
 
     // 4. Create Home Sections
     const homeSections = [
@@ -131,31 +127,29 @@ const seedDB = async () => {
     console.log('✅ Home sections initialized');
 
     // 5. Create Default About
-    const existingAbout = await About.findOne();
-    if (!existingAbout) {
-      await About.create({
-        mission: 'To create innovative architectural solutions that harmonize with the environment while meeting the evolving needs of our clients and communities.',
-        vision: 'To be recognized as a leading architecture firm that transforms spaces into inspiring experiences through sustainable design and creative excellence.',
-        history: 'Founded in 2010, Groundscape Architects has grown from a small studio to a premier architecture firm, delivering over 200 projects across residential, commercial, and landscape design.',
-        companyStory: 'Groundscape Architects was born from a passion for creating spaces that tell stories. Our journey began with a simple belief: great architecture should not just shelter but inspire. Over the years, we have assembled a team of visionary architects and designers who share this philosophy.',
-        founderMessage: 'Architecture is not just about buildings. It is about creating environments that enhance human experience. At Groundscape, every line we draw, every space we design, carries the weight of this responsibility.',
-        founderName: 'Ar. Founder Name',
-        founderDesignation: 'Founder & Principal Architect',
-        values: [
-          { title: 'Innovation', description: 'Pushing boundaries with creative design solutions', icon: 'FaLightbulb' },
-          { title: 'Sustainability', description: 'Building responsibly for future generations', icon: 'FaLeaf' },
-          { title: 'Excellence', description: 'Delivering exceptional quality in every project', icon: 'FaStar' },
-          { title: 'Integrity', description: 'Transparent and honest in all our dealings', icon: 'FaHandshake' },
-        ],
-        achievements: [
-          { number: '200', label: 'Projects Completed', icon: 'FaBuilding' },
-          { number: '15', label: 'Years Experience', icon: 'FaClock' },
-          { number: '50', label: 'Team Members', icon: 'FaUsers' },
-          { number: '25', label: 'Awards Won', icon: 'FaTrophy' },
-        ],
-      });
-      console.log('✅ Default about page created');
-    }
+    await About.deleteMany({});
+    await About.create({
+      mission: 'To create innovative architectural solutions that harmonize with the environment while meeting the evolving needs of our clients and communities.',
+      vision: 'To be recognized as a leading architecture and design studio that transforms spaces into inspiring experiences.',
+      history: 'Founded in 2010, Groundscape Design Studio has grown from a small studio to a premier architecture firm, delivering over 250 projects across residential, commercial, and landscape design.',
+      companyStory: 'Groundscape Design Studio was born from a passion for creating spaces that tell stories. Led by Founder & Principal Architect Arif Kamal, our journey began with a simple belief: great architecture should not just shelter but inspire.',
+      founderMessage: 'Architecture is not just about buildings. It is about creating environments that enhance human experience. At Groundscape, every line we draw, every space we design, carries the weight of this responsibility.',
+      founderName: 'Arif Kamal',
+      founderDesignation: 'Founder & Principal Architect',
+      values: [
+        { title: 'Innovation', description: 'Pushing boundaries with creative design solutions', icon: 'FaLightbulb' },
+        { title: 'Sustainability', description: 'Building responsibly for future generations', icon: 'FaLeaf' },
+        { title: 'Excellence', description: 'Delivering exceptional quality in every project', icon: 'FaStar' },
+        { title: 'Integrity', description: 'Transparent and honest in all our dealings', icon: 'FaHandshake' },
+      ],
+      achievements: [
+        { number: '250', label: 'Projects Completed', icon: 'FaBuilding' },
+        { number: '15', label: 'Years Experience', icon: 'FaClock' },
+        { number: '7', label: 'Design Specialties', icon: 'FaCheckCircle' },
+        { number: '3', label: 'Design Offices', icon: 'FaMapMarkerAlt' },
+      ],
+    });
+    console.log('✅ Default about page created');
 
     // 6. Create Default Menus
     const headerMenu = await Menu.findOne({ name: 'header' });
@@ -220,21 +214,19 @@ const seedDB = async () => {
     }
 
     // 9. Create Default CTA
-    const existingCTA = await CTA.findOne();
-    if (!existingCTA) {
-      await CTA.create({
-        title: 'Ready to Build Your Dream?',
-        subtitle: "Let's Create Something Extraordinary Together",
-        description: 'Contact us today to discuss your next architectural project. Our team of experts is ready to bring your vision to life.',
-        buttonText: 'Start Your Project',
-        buttonLink: '/contact',
-        secondaryButtonText: 'View Portfolio',
-        secondaryButtonLink: '/projects',
-        isActive: true,
-        page: 'home',
-      });
-      console.log('✅ Default CTA created');
-    }
+    await CTA.deleteMany({});
+    await CTA.create({
+      title: 'Ready to Build Your Vision?',
+      subtitle: "Let's Create Something Extraordinary Together",
+      description: 'Connect with Principal Architect Arif Kamal for a customized structure blueprint, interior layout, or full turnkey project execution.',
+      buttonText: 'Book Consultation',
+      buttonLink: '/contact',
+      secondaryButtonText: 'Message WhatsApp',
+      secondaryButtonLink: 'https://wa.me/918172861786',
+      isActive: true,
+      page: 'home',
+    });
+    console.log('✅ Default CTA created');
 
     // 10. Create Default Pages
     const defaultPages = [
